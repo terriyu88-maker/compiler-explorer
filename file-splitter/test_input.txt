@@ -1,0 +1,26 @@
+Line 1: This is a test file for the file splitter tool.
+Line 2: 这是一个用于测试文件分割工具的示例文件。
+Line 3: Each line contains different content.
+Line 4: 每一行都包含不同的内容。
+Line 5: You can use this file to test the split_file program.
+Line 6: 你可以使用这个文件来测试 split_file 程序。
+Line 7: Try extracting lines 3 to 7.
+Line 8: 尝试提取第 3 行到第 7 行。
+Line 9: The tool should preserve all characters.
+Line 10: 工具应该保留所有字符。
+Line 11: Including Chinese characters.
+Line 12: 包括中文字符。
+Line 13: And special symbols: @#$%^&*()
+Line 14: 以及特殊符号：@#$%^&*()
+Line 15: Numbers: 1234567890
+Line 16: 数字：1234567890
+Line 17: This is line seventeen.
+Line 18: 这是第十七行。
+Line 19: Almost done with the test file.
+Line 20: 测试文件快结束了。
+Line 21: This is the last line.
+Line 22: 这是最后一行。
+Line 23: Thank you for using the file splitter!
+Line 24: 感谢使用文件分割工具！
+Line 25: Goodbye!
+Line 26: 再见！

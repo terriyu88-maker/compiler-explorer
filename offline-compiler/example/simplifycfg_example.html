@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>SimplifyCFG Pass 示例</title>
+</head>
+<body>
+    <h1>SimplifyCFG Pass 在线示例</h1>
+    
+    <h2>操作步骤</h2>
+    <ol>
+        <li>打开离线编译器网页：<a href="https://3000-b07670e16eb7b3b0.monkeycode-ai.online" target="_blank">https://3000-b07670e16eb7b3b0.monkeycode-ai.online</a></li>
+        <li>将下方的 "Before IR" 复制到左侧编辑器</li>
+        <li>在右侧 Pass 列表中选择 <strong>SimplifyCFGPass</strong></li>
+        <li>点击 "比较 Pass 效果" 按钮</li>
+        <li>观察优化前后的差异</li>
+    </ol>
+
+    <h2>Before IR（复制这个）</h2>
+    <pre><code id="before-ir">; SimplifyCFG Pass 示例 - 包含不可达基本块
+; 这个 IR 展示了一个有 unreachable 基本块的函数
+
+define i32 @simplify_cfg_example(i32 %x) {
+entry:
+  %cmp = icmp eq i32 %x, 0
+  br i1 %cmp, label %then, label %else
+
+then:
+  br label %exit
+
+else:
+  br label %exit
+
+exit:
+  %result = phi i32 [ 1, %then ], [ 2, %else ]
+  ret i32 %result
+
+unreachable_block:
+  ; 这个基本块没有任何前驱，是不可达的
+  %dead = add i32 100, 200
+  ret i32 %dead
+}</code></pre>
+
+    <h2>Expected After（预期结果）</h2>
+    <pre><code>define i32 @simplify_cfg_example(i32 %x) {
+entry:
+  %cmp = icmp eq i32 %x, 0
+  %. = select i1 %cmp, i32 1, i32 2
+  ret i32 %.
+}</code></pre>
+
+    <h2>优化效果说明</h2>
+    <ul>
+        <li><strong>基本块数量</strong>：5 → 1</li>
+        <li><strong>不可达块</strong>：完全删除</li>
+        <li><strong>分支指令</strong>：全部消除</li>
+        <li><strong>Phi 节点</strong>：转换为 select 指令</li>
+    </ul>
+
+    <h2>优化原理</h2>
+    <ol>
+        <li><strong>删除不可达基本块</strong>：unreachable_block 没有任何前驱，永远不可能被执行</li>
+        <li><strong>基本块合并</strong>：then/else 只是无条件跳转到 exit，三个块合并为一个</li>
+        <li><strong>Phi 转 Select</strong>：当 phi 节点的前驱可通过单一条件区分时，转换为 select 指令</li>
+    </ol>
+</body>
+</html>
